@@ -1,0 +1,37 @@
+@model IEnumerable<WebApplication5.Models.UserModel>
+
+@{
+    ViewBag.Title = "Читатели";
+}
+
+<h2>Список читателей</h2>
+
+<p>
+    @Html.ActionLink("Добавить читателя", "Create")
+</p>
+<table class="table table-striped">
+    <tr>
+        <th>ФИО</th>
+        <th>Телефон</th>
+        <th>Дата регистрации</th>
+        <th>Действия</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.FullName)</td>
+            <td>@Html.DisplayFor(modelItem => item.Phone)</td>
+            <td>@Html.DisplayFor(modelItem => item.RegistrationDate)</td>
+            <td>
+                <div class="btn-group btn-group-sm" role="group">
+                    @using (Html.BeginForm("Delete", "Reader", new { id = item.Id }, FormMethod.Post, new { @class = "d-inline", onsubmit = "return confirm('Вы уверены, что хотите удалить читателя " + item.FullName + "?');" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-danger" title="Удалить">Удалить</button>
+                    }
+                </div>
+            </td>
+        </tr>
+    }
+</table>

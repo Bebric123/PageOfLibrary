@@ -1,0 +1,28 @@
+@model IEnumerable<WebApplication5.Models.UserModel>
+
+@{
+    ViewBag.Title = "Активные читатели";
+}
+
+<h2>Активные читатели (с книгами на руках)</h2>
+
+<table class="table table-striped">
+    <tr>
+        <th>ФИО</th>
+        <th>Телефон</th>
+        <th>Количество книг на руках</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.FullName)</td>
+            <td>@Html.DisplayFor(modelItem => item.Phone)</td>
+            <td>@item.Loans.Count(l => l.ReturnDate == null)</td>
+        </tr>
+    }
+</table>
+
+<div>
+    @Html.ActionLink("Назад к списку читателей", "Index")
+</div>

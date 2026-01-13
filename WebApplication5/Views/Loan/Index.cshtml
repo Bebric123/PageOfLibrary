@@ -1,0 +1,57 @@
+@model IEnumerable<WebApplication5.Models.LoanModel>
+
+@{
+    ViewBag.Title = "Выдачи книг";
+}
+
+<h2>История выдачи книг</h2>
+
+<p>
+    @Html.ActionLink("Выдать книгу", "Create")
+</p>
+
+<table class="table table-striped">
+    <tr>
+        <th>Книга</th>
+        <th>Читатель</th>
+        <th>Дата выдачи</th>
+        <th>Дата возврата</th>
+        <th>Статус</th>
+        <th>Действия</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.Book.Title)</td>
+            <td>@Html.DisplayFor(modelItem => item.Reader.FullName)</td>
+            <td>@Html.DisplayFor(modelItem => item.IssueDate)</td>
+            <td>
+                @if (item.ReturnDate != null)
+                {
+                    @Html.DisplayFor(modelItem => item.ReturnDate)
+                }
+                else
+                {
+                    <span>Не возвращена</span>
+                }
+            </td>
+            <td>
+                @if (item.ReturnDate == null)
+                {
+                    <span>На руках</span>
+                }
+                else
+                {
+                    <span>Возвращена</span>
+                }
+            </td>
+            <td>
+                @if (item.ReturnDate == null)
+                {
+                    @Html.ActionLink("Вернуть книгу", "Return", new { id = item.Id })
+                }
+            </td>
+        </tr>
+    }
+</table>

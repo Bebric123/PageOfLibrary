@@ -1,0 +1,32 @@
+﻿@model WebApplication5.Models.BookModel
+
+@{
+    ViewBag.Title = "Выдать книгу";
+}
+
+<h2>Выдать книгу</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id)
+
+    <div>
+        <label>Название книги:</label>
+        <p>@Model.Title</p>
+    </div>
+
+    <div>
+        <label>Автор:</label>
+        <p>@Model.Author</p>
+    </div>
+
+    <div>
+        <label>Выберите пользователя:</label>
+        @Html.DropDownList("idUser", ViewBag.Users as SelectList, "Выберите пользователя", new { @class = "form-control", required = "required" })
+    </div>
+
+    @Html.Hidden("status", true)
+    @Html.Hidden("title", Model.Title)
+
+    <button type="submit">Выдать книгу</button>
+}

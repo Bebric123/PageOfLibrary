@@ -1,0 +1,62 @@
+@model IEnumerable<WebApplication5.Models.LoanModel>
+
+@{
+    ViewBag.Title = "Активные выдачи";
+}
+
+<h2>Активные выдачи книг</h2>
+
+<div class="alert alert-warning">
+    Активных выдач: @Model.Count()
+</div>
+
+<table class="table table-striped">
+    <tr>
+        <th>Читатель</th>
+        <th>Книга</th>
+        <th>Автор</th>
+        <th>Дата выдачи</th>
+        <th>Дней на руках</th>
+        <th>Действия</th>
+    </tr>
+
+    @if (!Model.Any())
+    {
+        <tr>
+            <td colspan="6" class="text-center">Нет активных выдач</td>
+        </tr>
+    }
+    else
+    {
+        foreach (var item in Model)
+        {
+            var daysOnHand = (DateTime.Today - item.IssueDate).Days;
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Reader.FullName)</td>
+                <td>@Html.DisplayFor(modelItem => item.Book.Title)</td>
+                <td>@Html.DisplayFor(modelItem => item.Book.Author)</td>
+                <td>@item.IssueDate.ToString("dd.MM.yyyy")</td>
+                <td>
+                    <span class="text-danger font-weight-bold">
+                        @daysOnHand дней
+                    </span>
+                </td>
+                <td>
+                    @using (Html.BeginForm("Return", "Loan", new { id = item.Id }, FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-success"
+                                onclick="return confirm('Подтвердите возврат книги: @item.Book.Title?');">
+                            Вернуть
+                        </button>
+                    }
+                </td>
+            </tr>
+        }
+    }
+</table>
+
+<div>
+    @Html.ActionLink("Все выдачи", "Index") |
+    @Html.ActionLink("На главную", "Index", "Book")
+</div>

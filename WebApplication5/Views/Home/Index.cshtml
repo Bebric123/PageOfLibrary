@@ -1,0 +1,40 @@
+﻿@model List<WebApplication5.Models.BookModel>
+
+<p>@Html.ActionLink("Добавить внигу", "Add") </p>
+
+<table>
+    <tr>
+        <th>Название</th>
+        <th>Автор</th>
+        <th>Статус</th>
+        <th>Действия</th>
+    </tr>
+
+    @foreach (var book in Model)
+    {
+        <tr>
+            <td>@book.Title</td>
+            <td>@book.Author</td>
+            <td>@(book.Status ? "Взяли" : "Книга на месте")</td>
+            <td>
+                @if (!book.Status)
+                {
+                    @Html.ActionLink("Выдать", "GiveBook", new { id = book.Id }) @:|
+                }
+                else
+                {
+                    @Html.ActionLink("Забрать", "DeleteBook", new { id = book.Id }) @:|
+                }
+            </td>
+            <td>
+                <form method="post" action="/home/delete">
+                    <input type="hidden" name="id" value="@book.Id" />
+                    <button type="submit">Удалить</button>
+                </form>
+            </td>
+            <td>
+                @Html.ActionLink("Изменить", "Change", new { id = book.Id })
+            </td>
+        </tr>
+    }
+</table>

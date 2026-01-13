@@ -1,0 +1,22 @@
+@model WebApplication5.Models.BookModel
+
+<h2>Изменение книги: @Model.Title</h2>
+
+@using (Html.BeginForm("Change", "Home", new { id = Model.Id }))
+{
+    <div>
+        @Html.LabelFor(m => m.Title)
+        @Html.TextBoxFor(m => m.Title)
+        @Html.ValidationMessageFor(m => m.Title)
+    </div>
+
+    <div>
+        @Html.LabelFor(m => m.Author)
+        @Html.TextBoxFor(m => m.Author)
+        @Html.ValidationMessageFor(m => m.Author)
+    </div>
+
+    <input type="submit" value="Сохранить" />
+}
+
+<p>@Html.ActionLink("Назад к списку", "Index")</p>
